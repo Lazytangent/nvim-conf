@@ -566,7 +566,13 @@ return {
           preset = "luasnip",
         },
         sources = {
-          default = { "lsp", "path", "snippets", "buffer", "ripgrep", "omni" },
+          default = {
+            "lsp",
+            "path",
+            "snippets",
+            "buffer",
+            "ripgrep",
+          },
           per_filetype = {
             sql = { "snippets", "dadbod", "buffer" },
             lua = { inherit_defaults = true, "lazydev" },
