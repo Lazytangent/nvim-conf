@@ -281,10 +281,9 @@ return {
     dependencies = {
       "f3fora/cmp-spell",
       "hrsh7th/cmp-calc",
-      { "iguanacucumber/mag-buffer", name = "cmp-buffer" },
-      { "iguanacucumber/mag-cmdline", name = "cmp-cmdline" },
+      "hrsh7th/cmp-buffer",
+      "hrsh7th/cmp-cmdline",
       "hrsh7th/cmp-nvim-lsp",
-      { "iguanacucumber/mag-nvim-lua", name = "cmp-nvim-lua" },
       "hrsh7th/cmp-nvim-lsp-signature-help",
       "hrsh7th/cmp-nvim-lua",
       "hrsh7th/cmp-omni",
