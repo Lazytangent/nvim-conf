@@ -122,6 +122,7 @@ return {
           }),
         }),
         sources = {
+          { name = "lazydev", group_index = 0 },
           { name = "copilot", group_index = 2 },
           { name = "nvim_lsp" },
           { name = 'nvim_lsp_signature_help' },
