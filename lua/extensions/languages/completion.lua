@@ -283,7 +283,7 @@ return {
       "hrsh7th/cmp-calc",
       { "iguanacucumber/mag-buffer", name = "cmp-buffer" },
       { "iguanacucumber/mag-cmdline", name = "cmp-cmdline" },
-      { "iguanacucumber/mag-nvim-lsp", name = "cmp-nvim-lsp" },
+      "hrsh7th/cmp-nvim-lsp",
       { "iguanacucumber/mag-nvim-lua", name = "cmp-nvim-lua" },
       "hrsh7th/cmp-nvim-lsp-signature-help",
       "hrsh7th/cmp-nvim-lua",
