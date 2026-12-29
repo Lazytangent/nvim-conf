@@ -1,6 +1,8 @@
 return {
   {
     "mrcjkb/rustaceanvim",
+    -- Upstream deleted "master"; without this, old clones fall back to a 2024 commit
+    branch = "main",
     config = function()
       local capabilities = require('cmp_nvim_lsp').default_capabilities()
       local utils = require('mappings.utils')

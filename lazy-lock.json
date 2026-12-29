@@ -97,7 +97,7 @@
   "rainbow-delimiters.nvim": { "branch": "master", "commit": "65734f76783705255d9ede8a6e4692e1572801a5" },
   "rainbow_csv": { "branch": "master", "commit": "074c7eef98d29c300e08faf206105870d5b7f04b" },
   "render-markdown.nvim": { "branch": "main", "commit": "48934b49a2363b49ae1d698ed4cb30fb79d7efe8" },
-  "rustaceanvim": { "branch": "master", "commit": "e1f9464d9e1addeccb170eb7968471966965f5a3" },
+  "rustaceanvim": { "branch": "main", "commit": "ea485c53b283c83cc9c121480c8118aaef047aec" },
   "schemastore.nvim": { "branch": "main", "commit": "33f83ce6bf28286dcad3283cca304c8104d04420" },
   "session-keys": { "branch": "main", "commit": "e50ce76349f144d0712e0238fc70ea0974604ef6" },
   "slimv": { "branch": "master", "commit": "dfa79147c1be5694475f1240d57c7052b72b53a4" },
