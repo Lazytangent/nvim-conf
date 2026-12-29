@@ -24,6 +24,10 @@ return {
         no_overlap = false,
       },
     },
+    config = function(_, opts)
+      -- Runs which-key's setup with its window placed in the minibuffer
+      require("minibuffer.integrations.which-key")(opts)
+    end,
     event = "VeryLazy",
   },
   {

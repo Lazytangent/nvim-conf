@@ -12,6 +12,9 @@ vim.g.loaded_netrwPlugin = 1
 -- Use GUI Pinentry for signing GPG keys
 vim.env.PINENTRY_USER_DATA = 'USE_QT'
 
+-- Enable ui2 (must come before extensions, since minibuffer.nvim needs it)
+require "experimental"
+
 -- Load in extensions
 require "extensions"
 require "mappings"
@@ -22,7 +25,6 @@ require "lsp"
 -- Personal config stuff
 require "basic"
 require "commands"
-require "experimental"
 
 -- GUI Config
 require "guis"
