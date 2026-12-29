@@ -5,6 +5,9 @@ return {
       cmd = {
         -- Incompatible with mini.cmdline, and nvim-cmp already completes the cmdline
         enabled = false,
+        -- Not covered by `enabled`: calls wildtrigger() on every keystroke, which
+        -- inserts matches into the cmdline unless 'wildmode' has "noselect"
+        autotrigger = false,
       },
     }
 

@@ -21,9 +21,10 @@ return {
       }
 
       cmp.setup {
+        preselect = cmp.PreselectMode.None,
         mapping = cmp.mapping.preset.insert({
-          ['<C-p>'] = cmp.mapping.select_prev_item(),
-          ['<C-n>'] = cmp.mapping.select_next_item(),
+          ['<C-p>'] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Select }),
+          ['<C-n>'] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
           ['<C-u>'] = cmp.mapping.scroll_docs(-4),
           ['<C-d>'] = cmp.mapping.scroll_docs(4),
           ['<C-g>'] = cmp.mapping.close(),
@@ -40,7 +41,7 @@ return {
           end, { "i", "s" }),
           ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
-              cmp.select_next_item()
+              cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
             elseif luasnip.expand_or_locally_jumpable() then
               luasnip.expand_or_jump()
             elseif has_words_before() then
@@ -51,7 +52,7 @@ return {
           end, { "i", "s" }),
           ["<S-Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
-              cmp.select_prev_item()
+              cmp.select_prev_item({ behavior = cmp.SelectBehavior.Select })
             elseif luasnip.jumpable(-1) then
               luasnip.jump(-1)
             else
@@ -59,7 +60,7 @@ return {
             end
           end, { "i", "s" }),
           ["<CR>"] = cmp.mapping({
-            i = cmp.mapping.confirm({ select = true }),
+            i = cmp.mapping.confirm({ select = false }),
             c = cmp.mapping.confirm({ select = false }),
           }),
           ["<C-x><C-n>"] = cmp.mapping.complete({
@@ -160,7 +161,7 @@ return {
           },
         },
         experimental = {
-          ghost_text = true,
+          ghost_text = false,
         },
         formatting = {
           format = require('lspkind').cmp_format({
@@ -191,7 +192,7 @@ return {
       })
 
       cmp.setup.filetype('sql', {
-        mapping = cmp.mapping.preset.insert({
+        mapping = {
           ["<C-x><C-n>"] = cmp.mapping.complete({
             config = {
               sources = cmp.config.sources({
@@ -202,11 +203,11 @@ return {
               }),
             },
           }),
-        }),
+        },
       })
 
       cmp.setup.filetype('beancount', {
-        mapping = cmp.mapping.preset.insert({
+        mapping = {
           ["<C-x><C-n>"] = cmp.mapping.complete({
             config = {
               sources = cmp.config.sources({
@@ -214,11 +215,11 @@ return {
               }),
             },
           }),
-        }),
+        },
       })
 
       cmp.setup.filetype('tex', {
-        mapping = cmp.mapping.preset.insert({
+        mapping = {
           ["<C-x><C-n>"] = cmp.mapping.complete({
             config = {
               sources = cmp.config.sources({
@@ -234,11 +235,36 @@ return {
               }),
             },
           }),
-        }),
+        },
+      })
+
+      -- Only highlight items while cycling, same as in insert mode
+      local select_opts = { behavior = cmp.SelectBehavior.Select }
+      local cmdline_mapping = cmp.mapping.preset.cmdline({
+        ['<Tab>'] = {
+          c = function()
+            if cmp.visible() then
+              cmp.select_next_item(select_opts)
+            else
+              cmp.complete()
+            end
+          end,
+        },
+        ['<S-Tab>'] = {
+          c = function()
+            if cmp.visible() then
+              cmp.select_prev_item(select_opts)
+            else
+              cmp.complete()
+            end
+          end,
+        },
+        ['<C-n>'] = { c = cmp.mapping.select_next_item(select_opts) },
+        ['<C-p>'] = { c = cmp.mapping.select_prev_item(select_opts) },
       })
 
       cmp.setup.cmdline('/', {
-        mapping = cmp.mapping.preset.cmdline({}),
+        mapping = cmdline_mapping,
         sources = cmp.config.sources({
           { name = 'nvim_lsp_document_symbol' },
         },{
@@ -250,7 +276,7 @@ return {
       })
 
       cmp.setup.cmdline('?', {
-        mapping = cmp.mapping.preset.cmdline({}),
+        mapping = cmdline_mapping,
         sources = {
           { name = "buffer" },
         },
@@ -260,7 +286,7 @@ return {
       })
 
       cmp.setup.cmdline(':', {
-        mapping = cmp.mapping.preset.cmdline({}),
+        mapping = cmdline_mapping,
         sources = {
           { name = 'path' },
           { name = "cmdline" },
@@ -270,7 +296,7 @@ return {
         },
         formatting = {
           format = require('lspkind').cmp_format({
-            mode = "test_symbol",
+            mode = "text_symbol",
             menu = ({
               path = "[Path]",
               cmdline = "[Cmdline]",
