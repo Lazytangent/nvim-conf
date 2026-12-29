@@ -39,7 +39,14 @@ return {
     },
   },
 
-  "brianhuster/treesitter-endwise.nvim",
+  {
+    "brianhuster/treesitter-endwise.nvim",
+    init = function()
+      -- Only the languages it has queries for; it errors on filetypes without a
+      -- treesitter language, such as minibuffer.nvim's pickers
+      vim.g.treesitter_endwise_filetypes = { 'ruby', 'lua', 'vim', 'sh', 'bash', 'elixir', 'fish', 'julia' }
+    end,
+  },
   -- "RRethy/nvim-treesitter-endwise",
 
   "windwp/nvim-ts-autotag",
