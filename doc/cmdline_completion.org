@@ -1,0 +1,49 @@
+#+title: Command-line Completion: euclid vs. euler
+#+date: 2026-12-29
+
+* Summary
+On euclid, typing in the command line inserted completions by itself: =:co=
+became =:CatppuccinCompile= before pressing Tab. euler was not affected.
+The cause was a =minibuffer.nvim= update, not =nvim-cmp=.
+
+* What differed
+|                 | euler             | euclid               |
+|-----------------+-------------------+----------------------|
+| Neovim          | 0.13.0            | 0.14.0-dev           |
+| Config commit   | 45eafd9           | d2251a1              |
+| minibuffer.nvim | 0609649 (2025-11) | d4f5e69 (v1.4.0)     |
+| nvim-cmp        | da88697           | da88697 (same)       |
+
+* Cause
+minibuffer.nvim v1.4.0 calls =wildtrigger()= on every command-line change.
+=cmd.enabled = false= does not stop it; =cmd.autotrigger= is a separate option
+that defaults to true. With ='wildmode'= set to =longest,list:full= (no
+=noselect=), each trigger writes a match into the line.
+
+* Fix
+In =lua/extensions/qol/minibuffer.lua=:
+#+begin_src lua
+vim.g.minibuffer = {
+  cmd = {
+    enabled = false,
+    autotrigger = false,
+  },
+}
+#+end_src
+
+* Other changes made on euclid
+In =lua/extensions/languages/completion.lua=:
+- Tab, S-Tab, C-n and C-p only highlight items in =:=, =/= and =?=, matching
+  insert mode. After picking an item, the first Enter inserts it and the
+  second runs the line.
+- Fixed the lspkind mode typo: =test_symbol= is now =text_symbol=.
+
+Tested on euclid in =:= and =/=. =?= shares the mappings but was not tested.
+
+* Before updating euler
+- The fix and the changes above were uncommitted on euclid when this was
+  written. Commit and bring them over together with the plugin update.
+- Do not update minibuffer.nvim here without =autotrigger = false=.
+- euler's =lua/experimental/init.lua= requires =vim._extui=, but its Neovim
+  0.13.0 runtime only ships =vim._core.ui2=, so that line probably errors at
+  startup (not tested). Commit de8ae67 on euclid switches to the new name.
