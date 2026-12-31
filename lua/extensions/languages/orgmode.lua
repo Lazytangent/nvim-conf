@@ -112,84 +112,83 @@ return {
           template = "%?",
           target = "items/%<%Y%m%d%H%M%S>-%[slug].org",
         },
-        b = {
-          description = "Browsers",
-          q = {
-            description = "Qutebrowser",
-            template = "%?",
-            target = "browsers/qutebrowser/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          l = {
-            description = "Lynx",
-            template = "%?",
-            target = "browsers/lynx/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          f = {
-            description = "Firefox",
-            template = "%?",
-            target = "browsers/firefox/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          a = {
-            description = "Arc",
-            template = "%?",
-            target = "browsers/arc/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
+        -- Keep templates at the top level with single-character keys: org-roam only
+        -- adds the ID and title to top-level templates. `q` is the menu's quit key.
+
+        -- Browsers
+        a = {
+          description = "Browser: Arc",
+          template = "%?",
+          target = "browsers/arc/%<%Y%m%d%H%M%S>-%[slug].org",
         },
-        w = {
-          description = "Work Things",
-          g = {
-            description = "General",
-            template = "%?",
-            target = "work/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          o = {
-            description = "Off-Topic",
-            template = "%?",
-            target = "work/off-topic/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          t = {
-            description = "Tickets",
-            template = "%?",
-            target = "work/tickets/%[slug].org",
-          },
-          p = {
-            description = "PR Reviews",
-            template = "%?",
-            target = "work/pr-reviews/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          m = {
-            description = "Meetings",
-            template = "%?",
-            target = "work/meetings/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
+        b = {
+          description = "Browser: Qutebrowser",
+          template = "%?",
+          target = "browsers/qutebrowser/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        f = {
+          description = "Browser: Firefox",
+          template = "%?",
+          target = "browsers/firefox/%<%Y%m%d%H%M%S>-%[slug].org",
         },
         l = {
-          description = "Languages",
-          r = {
-            description = "Rust",
-            template = "%?",
-            target = "languages/rust/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          r = {
-            description = "Zig",
-            template = "%?",
-            target = "languages/zig/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          r = {
-            description = "TeX",
-            template = "%?",
-            target = "languages/tex/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          r = {
-            description = "Lua",
-            template = "%?",
-            target = "languages/lua/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
-          r = {
-            description = "Python",
-            template = "%?",
-            target = "languages/python/%<%Y%m%d%H%M%S>-%[slug].org",
-          },
+          description = "Browser: Lynx",
+          template = "%?",
+          target = "browsers/lynx/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+
+        -- Work
+        w = {
+          description = "Work: General",
+          template = "%?",
+          target = "work/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        m = {
+          description = "Work: Meetings",
+          template = "%?",
+          target = "work/meetings/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        o = {
+          description = "Work: Off-Topic",
+          template = "%?",
+          target = "work/off-topic/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        p = {
+          description = "Work: PR Reviews",
+          template = "%?",
+          target = "work/pr-reviews/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        t = {
+          description = "Work: Tickets",
+          template = "%?",
+          target = "work/tickets/%[slug].org",
+        },
+
+        -- Languages
+        r = {
+          description = "Language: Rust",
+          template = "%?",
+          target = "languages/rust/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        u = {
+          description = "Language: Lua",
+          template = "%?",
+          target = "languages/lua/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        x = {
+          description = "Language: TeX",
+          template = "%?",
+          target = "languages/tex/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        y = {
+          description = "Language: Python",
+          template = "%?",
+          target = "languages/python/%<%Y%m%d%H%M%S>-%[slug].org",
+        },
+        z = {
+          description = "Language: Zig",
+          template = "%?",
+          target = "languages/zig/%<%Y%m%d%H%M%S>-%[slug].org",
         },
       },
     },
