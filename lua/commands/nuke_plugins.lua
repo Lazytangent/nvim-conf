@@ -4,14 +4,14 @@ local lazy_completion = require("lazy.view.commands")
 local M = {}
 
 M.rm_dir = function(path)
-  local handle = vim.loop.fs_scandir(path)
+  local handle = vim.uv.fs_scandir(path)
 
   if type(handle) == "string" then
     return vim.notify(handle, vim.log.levels.ERROR)
   end
 
   while true do
-    local name, t = vim.loop.fs_scandir_next(handle)
+    local name, t = vim.uv.fs_scandir_next(handle)
     if not name then
       break
     end
@@ -23,14 +23,14 @@ M.rm_dir = function(path)
         return false
       end
     else
-      local success = vim.loop.fs_unlink(new_cwd)
+      local success = vim.uv.fs_unlink(new_cwd)
       if not success then
         return false
       end
     end
   end
 
-  return vim.loop.fs_rmdir(path)
+  return vim.uv.fs_rmdir(path)
 end
 
 local nuke = function()

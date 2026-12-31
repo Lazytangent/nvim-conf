@@ -4,7 +4,7 @@ local autocmds = {
   -- Highlight on yank
   { "TextYankPost", {
     callback = function()
-      require("vim.hl").on_yank()
+      vim.hl.hl_op()
     end,
     group = group,
   } },

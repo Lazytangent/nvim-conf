@@ -10,7 +10,7 @@ local prettier = require("lsp.efm.prettier")
 return {
   capabilities = capabilities,
   init_options = { documentFormatting = true },
-  root_dir = vim.loop.cwd,
+  root_dir = vim.uv.cwd,
   filetypes = {
     "python",
     "json",
