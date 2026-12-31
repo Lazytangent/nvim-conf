@@ -7,6 +7,7 @@ return {
 
   { "<leader>,,", "<C-^>", desc = "Prev buffer" },
   { "<leader>`", "<C-^>", desc = "Prev buffer" },
+  { "<leader>:", require("user.mx").open, desc = "Search all commands and keymaps" },
 
   { "<leader>,d", group = "Diagnostics" },
   { "<leader>,dh", vim.diagnostic.hide, desc = "Hide diagnostics in buffer" },
