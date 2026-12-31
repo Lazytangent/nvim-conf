@@ -48,6 +48,12 @@ M.load_all = function()
   end
 
   util.try, util.error = try, report
+
+  -- org-roam saves its database after loading. A headless run may exit halfway
+  -- through that and corrupt it, so don't save from one.
+  if #vim.api.nvim_list_uis() == 0 and package.loaded["org-roam"] then
+    require("org-roam").config.database.persist = false
+  end
   return failures
 end
 
