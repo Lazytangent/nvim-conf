@@ -30,6 +30,10 @@ test("load_all reports a broken plugin and still loads the rest", function()
   assert(require("lazy.core.util").try == try, "lazy's error handler was not restored")
   vim.wait(200)
   assert(next(capabilities.load_all()) == nil, "second call should have nothing to do")
+  local path = vim.fn.tempname()
+  capabilities.dump(path, 0)
+  local dumped = vim.json.decode(table.concat(vim.fn.readfile(path), "\n")).plugins["aaa-broken"]
+  assert(dumped.state == "failed" and dumped.error:find("boom"), vim.inspect(dumped))
   lazy.plugins["aaa-broken"] = nil
 end)
 
@@ -63,6 +67,19 @@ test("buffer-local commands and keymaps are included and marked", function()
   local result = capabilities.collect(0)
   assert(find(result.keymaps, "lhs", "gzz").buffer_local)
   assert(find(result.commands, "name", "LocalOnly").buffer_local)
+end)
+
+test("every keymap has an owner, and Vimscript ones a line", function()
+  local keymaps = capabilities.collect(0).keymaps
+  assert(find(keymaps, "lhs", "<Space>fs").plugin == "config")
+  local realign = find(keymaps, "lhs", "<Plug>(table-mode-realign)")
+  assert(realign.line and realign.line > 0, vim.inspect(realign))
+end)
+
+test("a keymap to a Neovim function keeps that function's source", function()
+  vim.keymap.set("n", "gzh", vim.lsp.buf.hover)
+  local item = find(capabilities.collect(0).keymaps, "lhs", "gzh")
+  assert(vim.endswith(item.source, "lsp/buf.lua") and item.line > 0, vim.inspect(item))
 end)
 
 test("which-key's own trigger keymaps are left out", function()

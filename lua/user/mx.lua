@@ -27,7 +27,8 @@ M.items = function(buf)
   end
 
   for _, map in ipairs(local_first(maps)) do
-    local target = map.rhs and (map.rhs:match("^<Plug>.*") or capabilities.command_in(map.rhs))
+    local command, whole = capabilities.command_in(map.rhs)
+    local target = map.rhs and map.rhs:match("^<Plug>.*") or whole and command
     if target and not keys[target] and not vim.startswith(map.lhs, "<Plug>") then
       keys[target] = map.lhs
     end
@@ -96,7 +97,6 @@ M.preview = function(buf, item)
   if item.path and item.lnum and vim.uv.fs_stat(item.path) then
     return MiniPick.default_preview(buf, item)
   end
-  local shown = vim.tbl_extend("force", item, { keys = vim.NIL, text = vim.NIL })
   local shown = vim.tbl_extend("force", {}, item)
   shown.keys, shown.text = nil, nil
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(vim.inspect(shown), "\n"))

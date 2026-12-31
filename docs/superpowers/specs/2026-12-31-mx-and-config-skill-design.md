@@ -10,7 +10,7 @@ is Emacs' `M-x`, which is missed when wondering whether something is already pos
 - **A. Claude skill only.** Handles vague questions, unbound features and disabled
   options. Slower than a picker.
 - **B. Picker only.** Instant, but matches names and descriptions only.
-- **C. Both, sharing one collector (chosen by Peter).** Most complete; adds code to
+- **C. Both, sharing one collector (chosen).** Most complete; adds code to
   the config as well as a skill.
 
 ## Parts
@@ -41,7 +41,8 @@ is Emacs' `M-x`, which is missed when wondering whether something is already pos
 ### 3. Skill: `~/.claude/skills/nvim-config/`
 
 - Works from any project. Runs the collector in headless nvim on each use (about 4s),
-  optionally with a file open to include filetype and LSP mappings.
+  with a file open, since some plugins only map keys then.
+- Also searches the config's text, for things nvim can't list such as keys in a hydra.
 - Order of checks: already mapped; available but unmapped; available through an
   option or Lua function; not available, so name a plugin that would add it.
 - Confirms claims against the installed docs or source, never memory alone.
@@ -53,6 +54,9 @@ is Emacs' `M-x`, which is missed when wondering whether something is already pos
 
 - First `<M-x>` of a session loads the remaining lazy plugins (20 today, about 0.1s),
   instead of keeping a cache that could go stale.
+- kulala.nvim is left out of that: loading it fetches and compiles a tree-sitter grammar,
+  and it adds no commands or global keymaps.
+- Headless runs turn off org-roam's saving, since exiting mid-save can corrupt its database.
 - The skill is read-only: it suggests mappings and edits config only when asked.
 - No saved plugin summaries, since plugins update often.
 

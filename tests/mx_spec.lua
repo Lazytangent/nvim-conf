@@ -39,6 +39,14 @@ test("an existing key is shown next to its command and <Plug> action", function(
   assert(find(items, "<Plug>(leap-forward)").key == "s")
 end)
 
+test("a key is only shown for a command it runs as is", function()
+  vim.keymap.set("n", "gz1", "<Cmd>lua print(1)<CR>")
+  vim.keymap.set("n", "gz2", ":<C-U>Neogit<CR>")
+  local items = mx.items(0)
+  assert(not find(items, "lua").key, find(items, "lua").key)
+  assert(find(items, "Neogit").key, "expected a key for :Neogit")
+end)
+
 test("searching 'table align' finds the realign command", function()
   local items = mx.items(0)
   local texts = vim.tbl_map(function(item)

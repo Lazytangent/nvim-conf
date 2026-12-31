@@ -7,12 +7,16 @@ local modes = { "n", "x", "s", "o", "i", "c", "t" }
 
 -- Left unloaded because setup() does more than set up. They still show up in
 -- dump(), with their docs.
-local skip = {
+M.skip = {
   ["kulala.nvim"] = "setup() fetches and compiles a tree-sitter grammar; it adds no commands or global keymaps",
 }
 
----Load every enabled plugin that lazy.nvim hasn't loaded yet, except `skip`.
----@return table<string, string> failures error message by plugin name
+-- Every failure so far. A failed plugin counts as loaded, so a later load_all()
+-- won't see it again.
+local failed = {}
+
+---Load every enabled plugin that lazy.nvim hasn't loaded yet, except `M.skip`.
+---@return table<string, string> failures new error messages by plugin name
 M.load_all = function()
   local util = require("lazy.core.util")
   local plugins = require("lazy.core.config").plugins
@@ -20,7 +24,7 @@ M.load_all = function()
 
   local names = {}
   for name, plugin in pairs(plugins) do
-    if not plugin._.loaded and plugin._.cond ~= false and not skip[name] then
+    if not plugin._.loaded and plugin._.cond ~= false and not M.skip[name] then
       table.insert(names, name)
     end
   end
@@ -32,6 +36,7 @@ M.load_all = function()
   local try, report = util.try, util.error
   local record = function(err)
     failures[current] = failures[current] or tostring(err)
+    failed[current] = failures[current]
   end
   util.try = function(fn, opts)
     opts = type(opts) == "string" and { msg = opts } or opts or {}
@@ -113,12 +118,18 @@ local line_reader = function()
   end
 end
 
----The command name an rhs runs, if it runs one directly.
+---The command an rhs runs, if it runs one directly.
 ---@param rhs string?
----@return string?
+---@return string? name
+---@return boolean? whole true when the rhs is just that command, with no arguments
 M.command_in = function(rhs)
-  local name = (rhs or ""):match("^<[Cc][Mm][Dd]>%s*(%a%w*)") or (rhs or ""):match("^:%s*(%a%w*)")
-  return name
+  local command = (rhs or ""):match("^<[Cc][Mm][Dd]>%s*(.*)") or (rhs or ""):match("^:%s*(.*)")
+  if not command then
+    return nil
+  end
+  command = command:gsub("^<[Cc]%-[Uu]>%s*", "")
+  local name = command:match("^%a%w*")
+  return name, name ~= nil and command:sub(#name + 1):lower() == "<cr>"
 end
 
 ---@param buf integer
@@ -177,9 +188,16 @@ M.collect = function(buf)
           if vim.startswith(map.desc or "", ":help ") then
             plugin = "neovim"
           elseif script then
-            source, line, plugin = script, nil, owner(script)
+            plugin = owner(script)
+            if not source then
+              source, line = script, map.lnum > 0 and map.lnum or nil
+            end
           elseif builtin_source(map.callback) then
             plugin = "neovim"
+          elseif rhs then
+            -- Neovim doesn't record where Lua sets a text mapping (which-key
+            -- sets these). Its own ones are caught above.
+            plugin = "config"
           end
         end
         local id = table.concat(
@@ -219,7 +237,7 @@ M.collect = function(buf)
   -- A mapping made by a plugin's setup() is recorded against init.lua, so name
   -- the owner of the command or <Plug> action it calls instead.
   for _, item in ipairs(keymaps) do
-    local target = plugs[item.rhs] or by_name[M.command_in(item.rhs)]
+    local target = plugs[item.rhs] or by_name[(M.command_in(item.rhs))]
     if target and target ~= item then
       item.plugin = target.plugin
     end
@@ -256,7 +274,7 @@ end
 ---@param buf integer
 M.dump = function(path, buf)
   local config = require("lazy.core.config")
-  local failures = M.load_all()
+  M.load_all()
   -- Let work that plugins scheduled while loading finish, such as which-key's.
   vim.wait(200)
   local result = M.collect(buf)
@@ -274,9 +292,9 @@ M.dump = function(path, buf)
         dir = plugin.dir,
         docs = docs,
         commit = git and git.commit or nil,
-        state = failures[name] and "failed" or plugin._.cond == false and "disabled" or state,
-        note = not plugin._.loaded and skip[name] or nil,
-        error = failures[name],
+        state = failed[name] and "failed" or plugin._.cond == false and "disabled" or state,
+        note = not plugin._.loaded and M.skip[name] or nil,
+        error = failed[name],
         loads_on = state == "enabled" and loads_on(plugin) or nil,
       }
     end
