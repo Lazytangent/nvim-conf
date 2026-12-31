@@ -85,6 +85,11 @@ local owner_finder = function()
   end
 end
 
+-- Lua built into the nvim binary has sources like "@vim/_core/defaults.lua".
+local builtin_source = function(callback)
+  return type(callback) == "function" and vim.startswith(debug.getinfo(callback, "S").source, "@vim/")
+end
+
 ---@return string? path, integer? line
 local callback_source = function(callback)
   if type(callback) ~= "function" then
@@ -93,6 +98,19 @@ local callback_source = function(callback)
   local info = debug.getinfo(callback, "S")
   local path = info.source:match("^@(/.*)")
   return path, path and info.linedefined
+end
+
+---Build a function that reads one line of a source file, for keymaps that have
+---nothing else to describe them.
+local line_reader = function()
+  local files = {}
+  return function(path, line)
+    if not files[path] then
+      local ok, lines = pcall(vim.fn.readfile, path)
+      files[path] = ok and lines or {}
+    end
+    return files[path][line] and vim.trim(files[path][line]) or nil
+  end
 end
 
 ---The command name an rhs runs, if it runs one directly.
@@ -107,6 +125,7 @@ end
 ---@return { commands: table[], keymaps: table[] }
 M.collect = function(buf)
   local owner = owner_finder()
+  local read_line = line_reader()
   local scripts = {}
   for _, script in ipairs(vim.fn.getscriptinfo()) do
     scripts[script.sid] = vim.fs.normalize(script.name)
@@ -147,21 +166,26 @@ M.collect = function(buf)
   local keymaps, merged, plugs = {}, {}, {}
   local add_keymaps = function(found, mode, buffer_local)
     for _, map in ipairs(found) do
-      if map.desc ~= "which-key-trigger" then
+      if not vim.startswith(map.desc or "", "which-key-trigger") then
         local lhs = vim.fn.keytrans(map.lhsraw or map.lhs)
         local source, line = callback_source(map.callback)
         local plugin = owner(source)
+        local rhs = map.rhs ~= "" and map.rhs or nil
+        local code = not map.desc and not rhs and source and read_line(source, line) or nil
         if not plugin or plugin == "neovim" then
           local script = scripts[map.sid]
           if vim.startswith(map.desc or "", ":help ") then
             plugin = "neovim"
           elseif script then
             source, line, plugin = script, nil, owner(script)
+          elseif builtin_source(map.callback) then
+            plugin = "neovim"
           end
         end
-        local rhs = map.rhs ~= "" and map.rhs or nil
-        local id =
-          table.concat({ lhs, rhs or "", map.desc or "", source or "", line or "", tostring(buffer_local) }, "\0")
+        local id = table.concat(
+          { lhs, rhs or "", map.desc or "", code or "", source or "", line or "", tostring(buffer_local) },
+          "\0"
+        )
         local item = merged[id]
         if item then
           table.insert(item.modes, mode)
@@ -172,6 +196,7 @@ M.collect = function(buf)
             modes = { mode },
             desc = map.desc,
             rhs = rhs,
+            code = code,
             plugin = plugin or "unknown",
             source = source,
             line = line,
@@ -206,6 +231,25 @@ M.collect = function(buf)
   return { commands = commands, keymaps = keymaps }
 end
 
+---When lazy.nvim loads a plugin in a normal session.
+---@return string
+local loads_on = function(plugin)
+  if not plugin.lazy then
+    return "startup"
+  end
+  local triggers = {}
+  for _, kind in ipairs({ "event", "ft", "cmd", "keys" }) do
+    local values = {}
+    for _, value in ipairs(require("lazy.core.plugin").values(plugin, kind, true) or {}) do
+      table.insert(values, type(value) == "table" and (value[1] or value.event) or value)
+    end
+    if #values > 0 then
+      table.insert(triggers, kind .. "=" .. table.concat(vim.iter(values):flatten():totable(), ","))
+    end
+  end
+  return #triggers > 0 and table.concat(triggers, " ") or "when another plugin or require() needs it"
+end
+
 ---Load everything and write it all to `path` as JSON. Call it after VimEnter:
 ---which-key only registers its mappings from then on.
 ---@param path string
@@ -233,6 +277,7 @@ M.dump = function(path, buf)
         state = failures[name] and "failed" or plugin._.cond == false and "disabled" or state,
         note = not plugin._.loaded and skip[name] or nil,
         error = failures[name],
+        loads_on = state == "enabled" and loads_on(plugin) or nil,
       }
     end
   end

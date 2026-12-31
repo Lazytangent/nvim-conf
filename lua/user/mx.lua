@@ -58,7 +58,7 @@ M.items = function(buf)
       name = map.lhs,
       keys = map.keys,
       plugin = map.plugin,
-      detail = map.desc or map.rhs,
+      detail = map.desc or map.rhs or map.code,
       path = map.source,
       lnum = map.line,
     })
