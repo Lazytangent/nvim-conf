@@ -23,12 +23,12 @@ local insert = {
   { "<C-j>", ls.expand_or_jump, silent = true }, -- Doesn't seem to also overwrite <CR> (RET)
 
   { "<C-x>", group = "Completion modes" },
-  { "<C-x>s", desc = "Snippets" },
+  { "<C-x>s", desc = "Spelling suggestions" },
   { "<C-x><C-b>", desc = "Buffer" },
   { "<C-x><C-n>", desc = "LSP Symbols" },
   { "<C-x><C-o>", desc = "Omni-complete" },
   { "<C-x><C-p>", desc = "Path" },
-  { "<C-x><C-r>", desc = "Ripgrep" },
+  { "<C-x><C-r>", desc = "Registers" },
 
   { "<C-Space>", "<nop>", desc = "No-op" },
   { "<C-l><C-l>", "<C-g>u<Esc>[s1z=`]a<C-g>u" },

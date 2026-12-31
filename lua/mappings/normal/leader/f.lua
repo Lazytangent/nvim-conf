@@ -98,7 +98,7 @@ return {
 
   { "<leader>fb", MiniPick.builtin.buffers, desc = "Buffers" },
   { "<leader>fc", MiniExtra.pickers.commands, desc = "Commands" },
-  { "<leader>fd", MiniExtra.pickers.diagnostic, desc = "Local diagnostics" },
+  { "<leader>fd", MiniExtra.pickers.diagnostic, desc = "Diagnostics" },
   { "<leader>ff", pickers.files, desc = "Files" },
   { "<leader>fg", MiniPick.builtin.grep_live, desc = "Live grep" },
   { "<leader>fh", MiniPick.builtin.help, desc = "Help tags" },
