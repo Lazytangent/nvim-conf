@@ -44,7 +44,7 @@ return {
       mappings = {
         org = {
           org_todo = { "cit", "<localleader>mtt" },
-          org_todo_prev = { "cit", "<localleader>mtd" },
+          org_todo_prev = { "ciT", "<localleader>mtd" },
           org_meta_return = { "<leader><cr>", "<C-CR>" },
           -- I prefer the normal Vim mappings for navigating up and down the document.
           -- org_backward_heading_same_level = false,

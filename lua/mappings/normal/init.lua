@@ -5,8 +5,8 @@ local spec = {
   { "#", "#``", desc = "#" },
   { "*", "*``", desc = "*" },
 
-  { "j", "v:count == 0 ? 'gj' : 'j'", desc = "Up (virtual) line", expr = true },
-  { "k", "v:count == 0 ? 'gk' : 'k'", desc = "Down (virtual) line", expr = true },
+  { "j", "v:count == 0 ? 'gj' : 'j'", desc = "Down (virtual) line", expr = true },
+  { "k", "v:count == 0 ? 'gk' : 'k'", desc = "Up (virtual) line", expr = true },
 
   { "K", desc = "Hover" }, -- LSP on_attach
 

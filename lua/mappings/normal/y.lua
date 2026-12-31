@@ -1,8 +1,3 @@
----@param command string
-local function cmd(command)
-  vim.cmd(command)
-end
-
 return {
   {
     "yp", -- Yank absolute Path of current buffer
@@ -16,11 +11,10 @@ return {
   },
 
   { "yo", group = "option" },
-  { "yon", cmd("set number!"), desc = "number" },
-  { "yor", cmd("set relativenumber!"), desc = "relativenumber" },
-  { "yos", cmd("set spell!"), desc = "spell" },
-  { "yow", cmd("set wrap!"), desc = "wrap" },
-  { "yox", desc = "crosshairs" },
+  { "yon", "<cmd>set number!<cr>", desc = "number" },
+  { "yor", "<cmd>set relativenumber!<cr>", desc = "relativenumber" },
+  { "yos", "<cmd>set spell!<cr>", desc = "spell" },
+  { "yow", "<cmd>set wrap!<cr>", desc = "wrap" },
 
   { "yom", "<cmd>set modifiable<cr>", desc = "Set modifiable" },
   {

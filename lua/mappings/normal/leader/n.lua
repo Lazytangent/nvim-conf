@@ -3,7 +3,7 @@ return {
   { "<leader>nc", desc = "Org-Roam Capture" },
   { "<leader>nf", desc = "Org-Roam Find or Create" },
   { "<leader>naa", desc = "Add alias" },
-  { "<leader>noa", desc = "Add orign" },
+  { "<leader>noa", desc = "Add origin" },
   { "<leader>n.", desc = "Completes node under cursor" },
   { "<leader>nn", desc = "Next node" },
   { "<leader>np", desc = "Prev node" },
@@ -24,7 +24,6 @@ return {
   { "<leader>nd.", desc = "Navigate to dailies note directory" },
   { "<leader>ndf", desc = "Navigate to next note" },
   { "<leader>ndb", desc = "Navigate to prev note" },
-  { "<leader>ndn", desc = "Go to today" },
   { "<leader>ndt", desc = "Go to tomorrow" },
   { "<leader>ndy", desc = "Go to yesterday" },
 }
