@@ -8,6 +8,7 @@ return {
   { "<leader>nn", desc = "Next node" },
   { "<leader>np", desc = "Prev node" },
   { "<leader>ni", desc = "Insert node" },
+  { "<leader>nI", desc = "Create org ID at cursor" },
   { "<leader>nm", desc = "Insert node immediate" },
   { "<leader>nq", desc = "Open backlinks in QF" },
   { "<leader>nar", desc = "Remove alias" },
