@@ -10,3 +10,4 @@ test.json
 test*
 .luarc.json
 samples
+!/tests/

@@ -4,6 +4,7 @@ help:
 	@printf "  - spelllist\t\tMake commit for updating spell list\n"
 	@printf "  - spell\t\tMake commit for updating spell list\n"
 	@printf "  - snippets\t\tMake commit for updating snippets\n"
+	@printf "  - test\t\tRun headless tests\n"
 
 .PHONY: spelllist
 spelllist:
@@ -22,3 +23,7 @@ snippets:
 plugins:
 	git add lazy-lock.json
 	git commit --message "Update plugins"
+
+.PHONY: test
+test:
+	./tests/run.sh

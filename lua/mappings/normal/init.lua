@@ -10,6 +10,8 @@ local spec = {
 
   { "K", desc = "Hover" }, -- LSP on_attach
 
+  { "<M-x>", require("user.mx").open, desc = "Search all commands and keymaps" },
+
   require(current_module .. "ctrl"),
   require(current_module .. "leader"),
   require(current_module .. "localleader"),
